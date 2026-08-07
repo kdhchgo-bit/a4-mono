@@ -1,75 +1,77 @@
-# 📄 a4-mono
+# a4-mono
 
-> **A4 Single-Page 100% Pure White Monochrome Report Style Guide & Agent Skill**  
-> **A4 세로 1장 100% 화이트 배경 흑백 모노크롬 리포트 및 문서 제작 규격**
+> A4 physical-page white monochrome document specification and agent skill
 
-[English](#english) | [한국어](#한국어)
-
----
-
-<p center>
-  <img src="preview.jpg" alt="a4-mono preview" width="600" />
+<p align="center">
+  <img src="preview.jpg" alt="a4-mono preview" width="600">
 </p>
 
----
+## English
 
-<a name="english"></a>
-## 🌐 English
+a4-mono is a layout and print-quality specification for general summary, operations, and status reports. It uses a pure white background, black rules, restrained typography, and no emoji or decorative icons. A health-check example is included as a fixture only; domain-specific medical rules are outside this skill.
 
-`a4-mono` is a specialized design system and AI agent skill for generating professional, minimalist, single-page A4 monochrome reports (e.g., medical health checkups, executive summaries, diagnostic reports) with **zero emojis, 100% pure white backgrounds, clean black borders, and elegant Korean/CJK typography**.
+### Core rules
 
-### ✨ Key Features
+1. Treat one .a4-page element as exactly one printed A4 page.
+2. Keep every panel inside one page using break-inside: avoid and page-break-inside: avoid.
+3. If a panel is taller than one page, stop printing instead of clipping, shrinking, or forcing a split.
+4. Do not require external font URLs; wait for local or self-hosted fonts before printing.
+5. Use separate wrapping rules for long IDs, URLs, numbers, and other unbreakable values.
+6. Verify the result with static QA and a real browser PDF render.
 
-1. **100% Pure White Background (`#ffffff !important`)**
-   - Zero color gradients or background fills.
-   - Distinct sections built purely using sharp black borders (`border: 1px solid #000000`).
-2. **No Emojis Policy (No Emojis)**
-   - Strict ban on emojis and unnecessary icons.
-   - Clean presentation using typography, numerical data, hyphens, and structured badges (`[Attention]`).
-3. **Single-Page Compact Layout (`A4 Portrait`)**
-   - Exact `@page { size: A4 portrait; margin: 6mm; }` specifications.
-   - Precise typography tuning (9.5px - 10px, line-height 1.36) guaranteeing overflow-free single-page printing.
-4. **Typography & Colon Alignment (`Noto Serif KR`)**
-   - Elegant CJK serif typography with `Noto Serif KR`.
-   - Flexbox key-value lists with automatic indent alignment after colons (`:`).
+### Page contract
 
----
+~~~html
+<div class="a4-document">
+  <section class="a4-page" data-page="1">
+    <header class="panel">...</header>
+    <section class="panel">...</section>
+  </section>
+  <section class="a4-page" data-page="2">
+    <section class="panel">...</section>
+  </section>
+</div>
+~~~
 
-<a name="한국어"></a>
-## 🇰🇷 한국어
+CSS cannot move a panel between fixed page wrappers by itself. A dynamic paginator must move panels into the correct .a4-page before printing and then run the layout preflight.
 
-`a4-mono`는 건강검진 결과보고서, 경영 요약 문서, 정밀 진단 리포트 등을 **이모지 없이 100% 순수 화이트 배경, 검은색 라인, 고풍스러운 Noto Serif KR 서체**를 활용하여 **A4 세로 1장** 규격으로 작성하는 디자인 스타일 가이드이자 에이전트 스킬입니다.
+## 한국어
 
-### ✨ 주요 특징
+a4-mono는 일반 요약·업무·상태 보고서를 이모지 없이 순수 화이트 배경, 검은색 선, Noto Serif KR 계열 타이포그래피로 구성하는 디자인 규격입니다. 건강검진 예시는 샘플 중 하나일 뿐이며, 의료 판독이나 기준치 같은 도메인 내용 규칙은 포함하지 않습니다.
 
-1. **100% 순수 화이트 배경 (`#ffffff !important`)**
-   - 어떠한 배경 색상이나 그라데이션을 사용하지 않습니다.
-   - 선명한 검은색 테두리 라인(`1px / 1.5px solid #000000`)으로만 깔끔하게 구획을 구분합니다.
-2. **이모지 전면 금지 (No Emojis)**
-   - 모든 형태의 이모지 및 화려한 아이콘을 배제합니다.
-   - 텍스트, 숫자, 대시(`-`), 사각형 배지(`[주의]`)로만 정갈하고 전문적인 분위기를 연출합니다.
-3. **A4 세로 1장 콤팩트 레이아웃 (`A4 Portrait`)**
-   - `@page { size: A4 portrait; margin: 6mm; }` 표준 가이드 적용.
-   - 폰트 크기(9.5px~10px)와 행간(1.36)을 정교하게 제어하여 인쇄 시 2페이지로 넘어가거나 왜곡되지 않습니다.
-4. **서체 및 콜론(`:`) 뒤 자동 정렬 (`Noto Serif KR`)**
-   - Noto Serif KR (본명조) 서체 적용.
-   - Flexbox 기반의 콜론(`:`) 뒤 내용 자동 들여쓰기 정렬 기술 적용.
+### 핵심 규칙
 
----
+1. .a4-page 하나를 인쇄 결과의 정확히 한 A4 페이지로 취급합니다.
+2. 패널에는 break-inside: avoid와 page-break-inside: avoid를 적용합니다.
+3. 패널이 한 페이지 높이를 초과하면 클리핑하거나 강제 축소하지 않고 인쇄를 중단합니다.
+4. 외부 폰트 URL을 필수로 두지 않으며, 인쇄 전 폰트 로딩을 기다립니다.
+5. 긴 ID·URL·숫자는 별도 줄바꿈 규칙으로 처리하고 Flex/Grid 자식에는 min-width: 0을 지정합니다.
+6. 정적 QA와 실제 브라우저 PDF 렌더링을 모두 확인합니다.
 
-## 🚀 Quick Usage (사용법)
+## Usage
 
-### Agent Skill Registration
-Copy or reference `SKILL.md` in your AI agent skills folder (`~/.agents/skills/a4-mono/SKILL.md`).
+스킬 파일은 SKILL.md, 완성된 예제는 sample.html에 있습니다.
 
-```bash
+~~~bash
 git clone https://github.com/kdhchgo-bit/a4-mono.git ~/.agents/skills/a4-mono
-```
+node scripts/validate.mjs
+~~~
 
-### HTML Template Usage
-Include `sample.html` or inspect `SKILL.md` for the standard template layout.
+브라우저 인쇄 설정은 A4, 배율 100%, 머리글·바닥글 끄기로 두고, 최종 PDF에서 페이지 크기·패널 경계·하단 클리핑·빈 페이지를 확인합니다. window.print() 호출만으로는 완료로 보지 않습니다.
 
----
+## Static QA
 
-## 📜 License
+scripts/validate.mjs는 다음을 확인합니다.
+
+- A4 페이지 크기와 페이지 나눔 선언
+- 패널 비분할 선언
+- 긴 문자열 줄바꿈과 Flex 수축 규칙
+- 인쇄용 컨트롤 숨김
+- 외부 폰트 필수 의존성 없음
+- 샘플 문서의 이모지 및 비허용 배경색 없음
+
+정적 QA 통과 후에도 실제 Chromium/Edge PDF 렌더링과 시각 확인이 필요합니다.
+
+## License
+
 MIT License
