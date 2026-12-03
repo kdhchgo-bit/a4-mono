@@ -7,14 +7,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
+        /* 세로 기본. 가로로 쓸 때는 다음 줄로 교체: @page { size: A4 landscape; margin: 6mm; } */
         @page { size: A4 portrait; margin: 6mm; }
-        * { box-sizing: border-box; margin: 0; padding: 0; word-break: keep-all; overflow-wrap: break-word; }
+        * { box-sizing: border-box; margin: 0; padding: 0; word-break: keep-all; overflow-wrap: break-word; line-break: strict; }
         body {
             background-color: #ffffff !important;
             color: #000000 !important;
             font-family: 'Noto Serif KR', -apple-system, serif;
-            font-size: 9.8px;
-            line-height: 1.36;
+            font-size: 15px;
+            line-height: 1.6;
             letter-spacing: -0.2px;
             padding: 20px;
             display: flex;
@@ -31,60 +32,52 @@
             justify-content: flex-start;
             border: 1px solid #000000;
         }
-
-        /* 헤더 스타일 */
+        /* 가로 변형: <div class="a4-page landscape"> */
+        .a4-page.landscape { width: 283mm; min-height: 196mm; }
+        .a4-page.compact { font-size: 10px; line-height: 1.36; }
         header { border: 1.5px solid #000000; padding: 8px 10px; background: #ffffff !important; }
-        .header-main { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #000000; padding-bottom: 5px; margin-bottom: 5px; }
-        .header-title { font-size: 16px; font-weight: 900; color: #000000; }
-        .header-sub { font-size: 9.5px; color: #000000; font-weight: 600; }
+        .header-main { display: flex; justify-content: center; align-items: center; border-bottom: 1.5px solid #000000; padding-bottom: 5px; margin-bottom: 5px; }
+        .header-title { font-size: 24px; font-weight: 900; color: #000000; text-align: center; }
+        /* 부제 필요시에만 사용 */
+        .header-sub { font-size: 12px; color: #000000; font-weight: 600; }
         .metrics-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; text-align: center; }
         .metric-box { border: 1px solid #000000; padding: 4px; background: #ffffff !important; }
-        .metric-lbl { font-size: 8.5px; font-weight: 700; }
-        .metric-val { font-size: 11px; font-weight: 900; margin-top: 1px; }
-
-        /* 섹션 패널 스타일 */
+        .metric-lbl { font-size: 11px; font-weight: 700; }
+        .metric-val { font-size: 14px; font-weight: 900; margin-top: 1px; }
         .section-box { border: 1.5px solid #000000; padding: 8px 10px; background: #ffffff !important; }
-        .section-title { font-size: 11px; font-weight: 900; border-bottom: 1.5px solid #000000; padding-bottom: 3px; margin-bottom: 6px; }
-
-        /* 표 스타일 */
+        .section-title { font-size: 17px; font-weight: 900; border-bottom: 1.5px solid #000000; padding-bottom: 3px; margin-bottom: 6px; }
         .table-wrapper { border: 1.5px solid #000000; }
-        table { width: 100%; border-collapse: collapse; font-size: 9.2px; background: #ffffff !important; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; background: #ffffff !important; }
         th { background: #ffffff !important; color: #000000; font-weight: 900; padding: 5px 6px; border-right: 1px solid #000000; border-bottom: 1.5px solid #000000; text-align: center; }
-        td { padding: 4px 6px; border-right: 1px solid #000000; border-bottom: 1px solid #000000; vertical-align: middle; }
+        td { padding: 4px 6px; border-right: 1px solid #000000; border-bottom: 1px solid #000000; vertical-align: middle; overflow-wrap: anywhere; }
         td:last-child, th:last-child { border-right: none; }
         tr:last-child td { border-bottom: none; }
         .td-center { text-align: center; }
         .td-left { text-align: left; }
-
-        /* 배지 스타일 */
-        .badge-dark { background: #ffffff !important; color: #000000; border: 1.5px solid #000000; padding: 1px 4px; font-size: 8px; font-weight: 900; border-radius: 2px; display: inline-block; white-space: nowrap; margin-right: 3px; }
-        .badge-light { background: #ffffff !important; color: #333333; border: 1px solid #777777; padding: 1px 4px; font-size: 8px; font-weight: 700; border-radius: 2px; display: inline-block; white-space: nowrap; margin-right: 3px; }
-
-        /* 콜론(:) 뒤 자동 들여쓰기 정렬 Flex 리스트 */
+        .badge-dark { background: #ffffff !important; color: #000000; border: 1.5px solid #000000; padding: 1px 4px; font-size: 11px; font-weight: 900; border-radius: 2px; display: inline-block; white-space: nowrap; margin-right: 3px; }
+        .badge-light { background: #ffffff !important; color: #333333; border: 1px solid #777777; padding: 1px 4px; font-size: 11px; font-weight: 700; border-radius: 2px; display: inline-block; white-space: nowrap; margin-right: 3px; }
         ul.compact-list { list-style: none; padding: 0; margin: 0; }
-        ul.compact-list li { display: flex; align-items: flex-start; gap: 4px; margin-bottom: 3px; font-size: 9.5px; line-height: 1.36; }
+        ul.compact-list li { display: flex; align-items: flex-start; gap: 4px; margin-bottom: 4px; font-size: 15px; line-height: 1.6; }
         .kv-key { font-weight: 900; white-space: nowrap; flex-shrink: 0; color: #000000; }
-        .kv-val { flex: 1; color: #000000; word-break: keep-all; }
-
-        /* 레이아웃 그리드 */
+        .kv-val { flex: 1; color: #000000; word-break: keep-all; overflow-wrap: break-word; }
+        ul.bullet-list { list-style: none; padding: 0; margin: 4px 0 0 0; }
+        ul.bullet-list li { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 4px; font-size: 15px; line-height: 1.6; }
+        ul.bullet-list li::before { content: "•"; font-weight: 900; flex-shrink: 0; }
+        ul.bullet-list li > span { flex: 1; word-break: keep-all; overflow-wrap: break-word; }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
         .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-        .meal-box { border: 1px solid #000000; padding: 5px 6px; background: #ffffff !important; }
-        .meal-title { font-weight: 900; font-size: 9.5px; border-bottom: 1px solid #000000; padding-bottom: 2px; margin-bottom: 4px; }
-
-        /* 조치 및 안내 상자 */
-        .action-box { border: 1px solid #000000; border-left: 3.5px solid #000000; padding: 5px 7px; font-size: 9px; background: #ffffff !important; margin-top: 4px; }
-        footer { border-top: 1.5px solid #000000; padding-top: 4px; text-align: center; font-size: 8.5px; color: #444444; margin-top: auto; }
+        .meal-box { border: 1px solid #000000; padding: 5px 6px; background: #ffffff !important; font-size: 14px; }
+        .meal-title { font-weight: 900; font-size: 14px; border-bottom: 1px solid #000000; padding-bottom: 2px; margin-bottom: 4px; }
+        .action-box { border: 1px solid #000000; border-left: 3.5px solid #000000; padding: 5px 7px; font-size: 14px; line-height: 1.6; background: #ffffff !important; margin-top: 4px; }
+        p, li, td, .kv-val { hyphens: none; word-spacing: -0.02em; }
+        footer { border-top: 1.5px solid #000000; padding-top: 4px; text-align: center; font-size: 11px; color: #444444; margin-top: auto; }
     </style>
 </head>
 <body>
-
 <div class="a4-page">
-    <!-- 1. 헤더 영역 -->
     <header>
         <div class="header-main">
             <span class="header-title">종합 건강검진 결과분석 리포트</span>
-            <span class="header-sub">성명: 홍길동 (M/45) | 검진일자: 2026.07.27</span>
         </div>
         <div class="metrics-bar">
             <div class="metric-box"><div class="metric-lbl">혈압 (mmHg)</div><div class="metric-val">128 / 82</div></div>
@@ -93,8 +86,6 @@
             <div class="metric-box"><div class="metric-lbl">체질량지수 (BMI)</div><div class="metric-val">24.8 (과체중)</div></div>
         </div>
     </header>
-
-    <!-- 2. 통합 검사 결과 표 섹션 -->
     <div class="section-box">
         <div class="section-title">1. 주요 검사 항목 통합 분석</div>
         <div class="table-wrapper">
@@ -120,64 +111,24 @@
                         <td class="td-center">35 이하</td>
                         <td class="td-left"><span class="badge-dark">주의</span>경미한 간수치 상승. 경증 지방간 소견이 의심되므로 금주 및 체중 감량 필요.</td>
                     </tr>
-                    <tr>
-                        <td class="td-left"><strong>중성지방 (TG)</strong></td>
-                        <td class="td-center"><strong>185 mg/dL</strong></td>
-                        <td class="td-center">150 미만</td>
-                        <td class="td-left"><span class="badge-light">경계</span>고중성지방혈증 경계. 유산소 운동 주 4회 이상 및 탄수화물 절제 필요.</td>
-                    </tr>
-                    <tr>
-                        <td class="td-left"><strong>신장기능 (eGFR)</strong></td>
-                        <td class="td-center"><strong>92 mL/min</strong></td>
-                        <td class="td-center">60 이상</td>
-                        <td class="td-left"><span class="badge-light">정상</span>신장 여과 기능 양호. 일일 1.5L 이상 충분한 수분 섭취 유지.</td>
-                    </tr>
                 </tbody>
             </table>
         </div>
     </div>
-
-    <!-- 3. 상세 처리 및 지침 섹션 -->
     <div class="section-box">
         <div class="section-title">2. 영양 및 생활습관 맞춤 개선 지침</div>
         <ul class="compact-list">
-            <li><span class="kv-key">식단 지침:</span><span class="kv-val">정제 탄수화물(흰쌀밥, 빵, 면류) 축소 및 잡곡밥 위주의 식단 전환. 매 끼니 식이섬유가 풍부한 채소류 우선 섭취 권장.</span></li>
-            <li><span class="kv-key">운동 수칙:</span><span class="kv-val">주 4회 이상, 회당 40분 이상의 중강도 유산소 운동(빠르게 걷기, 자전거 타기)을 실시하여 체중 3kg 감량 목표 설정.</span></li>
-            <li><span class="kv-key">추적 관찰:</span><span class="kv-val">3개월 후 혈액검사를 통한 공복혈당 및 간수치(ALT) 재확인 권고.</span></li>
+            <li><span class="kv-key">식단 지침:</span><span class="kv-val">정제 탄수화물 축소 및 잡곡밥 위주의 식단 전환. 매 끼니 식이섬유가 풍부한 채소류 우선 섭취 권장.</span></li>
+            <li><span class="kv-key">운동 수칙:</span><span class="kv-val">주 4회 이상, 회당 40분 이상의 중강도 유산소 운동을 실시하여 체중 3kg 감량 목표 설정.</span></li>
+        </ul>
+        <ul class="bullet-list">
+            <li><span>불렛 항목이 두 줄 이상으로 길어질 경우 아랫줄은 불렛 뒤 텍스트 시작점에 맞춰 들여쓰기됩니다. 개조식으로 작성해도 줄바꿈이 깨지지 않고 정갈하게 유지됩니다.</span></li>
         </ul>
         <div class="action-box">
             <strong>[의사 소견 및 주의사항]</strong> 본 리포트는 검진 결과를 바탕으로 작성된 요약 지침이며, 정밀 진단 및 약물 처방은 전문의 진료를 받으시기 바랍니다.
         </div>
     </div>
-
-    <!-- 4. 맞춤 식단 가이드 -->
-    <div class="section-box">
-        <div class="section-title">3. 권장 주간 식단 가이드</div>
-        <div class="grid-3">
-            <div class="meal-box">
-                <div class="meal-title">아침 (Breakfast)</div>
-                <div>· 현미지어밥 1/2공기</div>
-                <div>· 계란후라이 1개</div>
-                <div>· 방울토마토 5알</div>
-            </div>
-            <div class="meal-box">
-                <div class="meal-title">점심 (Lunch)</div>
-                <div>· 잡곡밥 2/3공기</div>
-                <div>· 닭가슴살 샐러드</div>
-                <div>· 나물반찬 2종</div>
-            </div>
-            <div class="meal-box">
-                <div class="meal-title">저녁 (Dinner)</div>
-                <div>· 두부 구이 및 데친 브로콜리</div>
-                <div>· 된장국 (저염)</div>
-                <div>· 오리엔탈 드레싱</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 5. 푸터 -->
-    <footer>본 리포트는 Noto Serif KR 서체 및 100% 화이트 모노크롬 규격으로 제작되었습니다. | ⓒ 2026 Health Report System</footer>
+    <footer>본 리포트는 Noto Serif KR 서체 및 100% 화이트 모노크롬 규격으로 제작되었습니다.</footer>
 </div>
-
 </body>
 </html>
